@@ -1,0 +1,25 @@
+# cordis.patch.yml.example
+# 把以下内容合并到你的 profile 的 cordis.patch.yml (如 ~/.dsh/profiles/web/cordis.patch.yml)。
+# Merge the block below into your profile's cordis.patch.yml (e.g. ~/.dsh/profiles/web/cordis.patch.yml).
+#
+# 说明 / Notes:
+#   - 仅 desktop 通道、静音 (sound: never), 面向 完成/出错/审批/提问 四类核心事件。
+#   - longRunning (心跳) 与 stall (疑似卡住) 已关闭, 避免打扰。
+#   - 若只想临时静音, 保留 sound: never; 想要提示音可改为 auto 或 always。
+#
+#   Desktop-only, silent, only the four core events. Heartbeat (longRunning) and
+#   stall alerts are disabled to reduce noise.
+
+- id: dsh-notifier
+  config:
+    enabled: true
+    debounceMs: 10000
+    summaryMaxChars: 500
+    channels:
+      - type: desktop
+        sound: never
+    events:
+      longRunning:
+        enabled: false
+      stall:
+        enabled: false
